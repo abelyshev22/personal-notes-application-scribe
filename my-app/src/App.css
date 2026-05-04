@@ -182,3 +182,67 @@
     border-right-color: var(--border);
   }
 }
+
+.app {
+  text-align: left;
+}
+
+.main-content {
+  padding: 24px;
+}
+
+.notes-list {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.note-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.note-card a {
+  display: block;
+  padding: 14px 16px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.note-card strong {
+  display: block;
+  color: var(--text-h);
+  margin-bottom: 8px;
+}
+
+.pretext-preview {
+  width: 100%;
+}
+
+.pretext-preview p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  word-break: break-word;
+}
+
+.pretext-meta {
+  margin-top: 8px;
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--accent);
+  background: var(--accent-bg);
+}

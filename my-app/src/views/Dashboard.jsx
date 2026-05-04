@@ -1,7 +1,8 @@
-// Dashboard.jsx — displays all notes with live search, Bible verse, and clickable notes
+// Dashboard.jsx — displays all notes with live search, Bible verse, and Pretext previews
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getNotes, getQuote } from '../api'
+import PretextPreview from '../components/PretextPreview'
 
 export default function Dashboard() {
   const [notes, setNotes]     = useState([])
@@ -46,12 +47,13 @@ export default function Dashboard() {
       {filteredNotes.length === 0 ? (
         <p>{search ? 'No notes match your search.' : 'No notes yet. Create one!'}</p>
       ) : (
-        <ul>
-          {/* Each note links to the Editor with its id */}
+        <ul className="notes-list">
           {filteredNotes.map(note => (
-            <li key={note.id}>
+            <li key={note.id} className="note-card">
               <Link to={`/notes/${note.id}`}>
-                <strong>{note.title}</strong> — {note.updated_at}
+                <strong>{note.title}</strong>
+                {/* Pretext measures the content and shows a smart preview */}
+                <PretextPreview text={note.content} />
               </Link>
             </li>
           ))}
