@@ -1,4 +1,4 @@
-// Editor.jsx — handles both creating a new note and editing an existing one.
+// Editor.jsx — create or edit a note using uncontrolled inputs
 import { useRef, useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { getNote, createNote, updateNote, deleteNote } from '../api'
@@ -8,12 +8,11 @@ export default function Editor() {
   const navigate     = useNavigate()
   const titleRef     = useRef(null)
   const contentRef   = useRef(null)
-  const [note, setNote]       = useState(null)   // holds existing note data
+  const [note, setNote]       = useState(null)
   const [loading, setLoading] = useState(!!id)
 
   const isEditing = !!id
 
-  // Fetch the note data into state — form renders after this resolves
   useEffect(() => {
     if (!isEditing) return
     getNote(id)
@@ -25,11 +24,7 @@ export default function Editor() {
     e.preventDefault()
     const title   = titleRef.current.value.trim()
     const content = contentRef.current.value.trim()
-
-    if (!title) {
-      alert('Please enter a title.')
-      return
-    }
+    if (!title) { alert('Please enter a title.'); return }
 
     if (isEditing) {
       await updateNote(id, title, content)
@@ -48,12 +43,11 @@ export default function Editor() {
   if (loading) return <p>Loading note...</p>
 
   return (
-    <div>
+    <div className="editor">
       <h1>{isEditing ? 'Edit Note' : 'New Note'}</h1>
       <form onSubmit={handleSubmit}>
-        <div>
+        <div className="form-group">
           <label>Title</label>
-          {/* defaultValue pre-fills the uncontrolled input with existing note data */}
           <input
             ref={titleRef}
             type="text"
@@ -61,19 +55,25 @@ export default function Editor() {
             defaultValue={note?.title ?? ''}
           />
         </div>
-        <div>
+        <div className="form-group">
           <label>Content</label>
           <textarea
             ref={contentRef}
             placeholder="Write your note..."
-            rows={8}
+            rows={10}
             defaultValue={note?.content ?? ''}
           />
         </div>
-        <button type="submit">{isEditing ? 'Update Note' : 'Save Note'}</button>
-        {isEditing && (
-          <button type="button" onClick={handleDelete}>Delete Note</button>
-        )}
+        <div className="editor-actions">
+          <button className="btn btn-primary" type="submit">
+            {isEditing ? 'Update Note' : 'Save Note'}
+          </button>
+          {isEditing && (
+            <button className="btn btn-danger" type="button" onClick={handleDelete}>
+              Delete Note
+            </button>
+          )}
+        </div>
       </form>
     </div>
   )

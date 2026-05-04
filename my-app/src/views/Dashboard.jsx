@@ -1,4 +1,4 @@
-// Dashboard.jsx — displays all notes with live search, Bible verse, and Pretext previews
+// Dashboard.jsx — main view with Bible verse, live search, and Pretext note previews
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getNotes, getQuote } from '../api'
@@ -15,8 +15,7 @@ export default function Dashboard() {
       .then(data => setNotes(data))
       .finally(() => setLoading(false))
 
-    getQuote()
-      .then(data => setQuote(data))
+    getQuote().then(data => setQuote(data))
   }, [])
 
   const filteredNotes = notes.filter(note =>
@@ -28,31 +27,35 @@ export default function Dashboard() {
 
   return (
     <div>
-      <h1>Dashboard</h1>
+      <div className="dashboard-header">
+        <h1>Dashboard</h1>
 
-      {quote && (
-        <blockquote>
-          <p>"{quote.content}"</p>
-          <footer>— {quote.author}</footer>
-        </blockquote>
-      )}
+        {quote && (
+          <div className="quote-block">
+            <p>"{quote.content}"</p>
+            <footer>— {quote.author}</footer>
+          </div>
+        )}
 
-      <input
-        type="text"
-        placeholder="Search notes..."
-        value={search}
-        onChange={e => setSearch(e.target.value)}
-      />
+        <input
+          className="search-bar"
+          type="text"
+          placeholder="Search notes..."
+          value={search}
+          onChange={e => setSearch(e.target.value)}
+        />
+      </div>
 
       {filteredNotes.length === 0 ? (
-        <p>{search ? 'No notes match your search.' : 'No notes yet. Create one!'}</p>
+        <p className="empty-state">
+          {search ? 'No notes match your search.' : 'No notes yet. Create one!'}
+        </p>
       ) : (
         <ul className="notes-list">
           {filteredNotes.map(note => (
             <li key={note.id} className="note-card">
               <Link to={`/notes/${note.id}`}>
                 <strong>{note.title}</strong>
-                {/* Pretext measures the content and shows a smart preview */}
                 <PretextPreview text={note.content} />
               </Link>
             </li>
