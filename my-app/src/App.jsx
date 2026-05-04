@@ -12,6 +12,7 @@ export default function App() {
         <div className="nav-links">
           <NavLink to="/" end>Dashboard</NavLink>
           <NavLink to="/notes/new">New Note</NavLink>
+          <a href="/about.html">About</a>
         </div>
       </nav>
 
