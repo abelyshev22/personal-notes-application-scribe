@@ -30,16 +30,43 @@
 }
 
 .nav-brand {
+  border: none;
+  background: none;
+  padding: 0;
   font-size: 18px;
   font-weight: 700;
   color: var(--text-h);
   letter-spacing: -0.3px;
+  cursor: pointer;
+}
+
+.nav-brand:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 .nav-links {
   display: flex;
   gap: 8px;
   align-items: center;
+}
+
+.gravity-toast {
+  position: fixed;
+  top: 68px;
+  right: 20px;
+  z-index: 30;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-border);
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: var(--shadow);
+  animation: gravityToastIn 0.2s ease-out;
 }
 
 .nav-links a {
@@ -356,6 +383,73 @@
 
 .toggle-thumb.on {
   transform: translateX(18px);
+}
+
+/* ── Easter Egg: Fake Gravity ───────────────────────── */
+.gravity-mode .main-content {
+  overflow: visible;
+}
+
+.gravity-mode .dashboard-header,
+.gravity-mode .quote-block,
+.gravity-mode .search-bar,
+.gravity-mode .note-card,
+.gravity-mode .editor h1,
+.gravity-mode .form-group,
+.gravity-mode .editor-actions,
+.gravity-mode .nav-links a,
+.gravity-mode .settings-trigger,
+.gravity-mode .settings-dropdown {
+  animation: fakeDrop 1.25s cubic-bezier(0.22, 0.74, 0.2, 1) forwards;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.gravity-mode .dashboard-header { animation-delay: 0.02s; }
+.gravity-mode .quote-block { animation-delay: 0.06s; }
+.gravity-mode .search-bar { animation-delay: 0.1s; }
+.gravity-mode .editor h1 { animation-delay: 0.04s; }
+.gravity-mode .form-group:nth-of-type(1) { animation-delay: 0.08s; }
+.gravity-mode .form-group:nth-of-type(2) { animation-delay: 0.12s; }
+.gravity-mode .editor-actions { animation-delay: 0.16s; }
+.gravity-mode .nav-links a:nth-of-type(1) { animation-delay: 0.02s; }
+.gravity-mode .nav-links a:nth-of-type(2) { animation-delay: 0.05s; }
+.gravity-mode .settings-trigger { animation-delay: 0.08s; }
+
+.gravity-mode .note-card:nth-child(1) { animation-delay: 0.08s; }
+.gravity-mode .note-card:nth-child(2) { animation-delay: 0.12s; }
+.gravity-mode .note-card:nth-child(3) { animation-delay: 0.16s; }
+.gravity-mode .note-card:nth-child(4) { animation-delay: 0.2s; }
+.gravity-mode .note-card:nth-child(n + 5) { animation-delay: 0.24s; }
+
+@keyframes fakeDrop {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0);
+    opacity: 1;
+  }
+  45% {
+    transform: translate3d(0, 180px, 0) rotate(2deg);
+    opacity: 1;
+  }
+  75% {
+    transform: translate3d(0, 420px, 0) rotate(-4deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(0, 700px, 0) rotate(10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gravityToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .settings-divider {
