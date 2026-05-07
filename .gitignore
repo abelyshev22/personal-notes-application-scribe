@@ -1,0 +1,4 @@
+backend/*.db-wal
+backend/*.db-shm
+# Optional: ignore local SQLite database file too
+# backend/*.db
