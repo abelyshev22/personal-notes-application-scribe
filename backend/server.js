@@ -121,6 +121,10 @@ app.get('/api/quote', async (req, res) => {
 
 // ─── START ────────────────────────────────────────────────────────────────────
 
-app.listen(PORT, () => {
-  console.log(`NoteKeeper API running on http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Scribe API running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
