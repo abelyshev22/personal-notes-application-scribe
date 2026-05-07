@@ -98,13 +98,18 @@ describe('Scribe API', () => {
   test('GET /api/quote returns normalized { content, author } shape', async () => {
     const originalFetch = global.fetch
     global.fetch = jest.fn().mockResolvedValue({
-      json: async () => ({ quote: 'A test quote', author: 'Test Author' })
+      json: async () => ([{
+        text: 'A test verse',
+        bookname: 'John',
+        chapter: 3,
+        verse: 16
+      }])
     })
 
     const res = await request(app).get('/api/quote')
 
     expect(res.status).toBe(200)
-    expect(res.body).toEqual({ content: 'A test quote', author: 'Test Author' })
+    expect(res.body).toEqual({ content: 'A test verse', author: 'John 3:16' })
     expect(global.fetch).toHaveBeenCalled()
 
     global.fetch = originalFetch

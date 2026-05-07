@@ -1,4 +1,4 @@
-// server.js — Express REST API for the NoteKeeper app.
+// server.js — Express REST API for the Scribe app.
 // Handles CRUD for notes and categories, plus a quote proxy endpoint.
 
 require('dotenv').config();
@@ -106,18 +106,21 @@ app.post('/api/categories', (req, res) => {
 
 // ─── QUOTE PROXY ─────────────────────────────────────────────────────────────
 
-// GET /api/quote — fetches a random quote from quotable.io
-// Proxied here to avoid CORS issues in the browser
+// GET /api/quote — fetches a random Bible verse from labs.bible.org
 app.get('/api/quote', async (req, res) => {
   try {
-    const response = await fetch('https://dummyjson.com/quotes/random');
-    const data = await response.json();
-    // Normalize to { content, author }
-    res.json({ content: data.quote, author: data.author });
+    const response = await fetch('https://labs.bible.org/api/?passage=random&type=json')
+    const data = await response.json()
+    const verse = data[0]
+    // Normalize to { content, author } to match what the frontend expects
+    res.json({
+      content: verse.text,
+      author: `${verse.bookname} ${verse.chapter}:${verse.verse}`
+    })
   } catch (err) {
-    res.status(502).json({ error: 'Could not fetch quote' });
+    res.status(502).json({ error: 'Could not fetch verse' })
   }
-});
+})
 
 // ─── START ────────────────────────────────────────────────────────────────────
 
