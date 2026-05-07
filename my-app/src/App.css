@@ -52,23 +52,6 @@
   align-items: center;
 }
 
-.gravity-toast {
-  position: fixed;
-  top: 68px;
-  right: 20px;
-  z-index: 30;
-  padding: 8px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--accent-border);
-  background: var(--bg);
-  color: var(--text-h);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  box-shadow: var(--shadow);
-  animation: gravityToastIn 0.2s ease-out;
-}
-
 .nav-links a {
   padding: 6px 14px;
   border-radius: 8px;
@@ -441,16 +424,6 @@
   }
 }
 
-@keyframes gravityToastIn {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
 
 .settings-divider {
   height: 1px;

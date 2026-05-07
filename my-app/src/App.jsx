@@ -10,29 +10,21 @@ import './App.css'
 export default function App() {
   const { theme, toggleTheme } = useTheme()
   const [gravityMode, setGravityMode] = useState(false)
-  const [gravityToast, setGravityToast] = useState(false)
   const tapCountRef = useRef(0)
   const tapResetRef = useRef(null)
   const gravityResetRef = useRef(null)
-  const toastResetRef = useRef(null)
 
   function triggerGravityMode() {
     setGravityMode(false)
     clearTimeout(gravityResetRef.current)
-    clearTimeout(toastResetRef.current)
 
     requestAnimationFrame(() => {
       setGravityMode(true)
-      setGravityToast(true)
     })
 
     gravityResetRef.current = setTimeout(() => {
       setGravityMode(false)
     }, 2600)
-
-    toastResetRef.current = setTimeout(() => {
-      setGravityToast(false)
-    }, 1800)
   }
 
   function handleBrandClick() {
@@ -53,7 +45,6 @@ export default function App() {
     return () => {
       clearTimeout(tapResetRef.current)
       clearTimeout(gravityResetRef.current)
-      clearTimeout(toastResetRef.current)
     }
   }, [])
 
@@ -74,8 +65,6 @@ export default function App() {
           <SettingsMenu theme={theme} toggleTheme={toggleTheme} />
         </div>
       </nav>
-
-      {gravityToast && <div className="gravity-toast">Gravity mode unleashed</div>}
 
       <main className="main-content">
         <Routes>
