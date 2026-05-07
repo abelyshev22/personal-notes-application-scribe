@@ -2,3 +2,5 @@ backend/*.db-wal
 backend/*.db-shm
 # Optional: ignore local SQLite database file too
 # backend/*.db
+backend/node_modules/
+my-app/node_modules/

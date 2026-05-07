@@ -4,11 +4,14 @@
 const Database = require('better-sqlite3');
 const path = require('path');
 
-// Store the DB file in the backend folder
-const db = new Database(path.join(__dirname, 'notes.db'));
+// Allow tests to override DB location (for example ':memory:').
+const dbPath = process.env.DB_PATH || path.join(__dirname, 'notes.db');
+const db = new Database(dbPath);
 
 // Enable WAL mode for better performance
-db.pragma('journal_mode = WAL');
+if (dbPath !== ':memory:') {
+  db.pragma('journal_mode = WAL');
+}
 
 // Create tables on first run
 db.exec(`
