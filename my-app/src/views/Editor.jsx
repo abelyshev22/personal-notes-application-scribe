@@ -9,9 +9,10 @@ export default function Editor() {
   const navigate     = useNavigate()
   const titleRef     = useRef(null)
   const contentRef   = useRef(null)
-  const [note, setNote]               = useState(null)
-  const [loading, setLoading]         = useState(!!id)
-  const [showConfirm, setShowConfirm] = useState(false)
+  const [note, setNote]                 = useState(null)
+  const [loading, setLoading]           = useState(!!id)
+  const [activeModal, setActiveModal]   = useState(null)
+  const [pendingNote, setPendingNote]   = useState(null)
 
   const isEditing = !!id
 
@@ -22,12 +23,7 @@ export default function Editor() {
       .finally(() => setLoading(false))
   }, [id])
 
-  async function handleSubmit(e) {
-    e.preventDefault()
-    const title   = titleRef.current.value.trim()
-    const content = contentRef.current.value.trim()
-    if (!title) { alert('Please enter a title.'); return }
-
+  async function saveNote(title, content) {
     if (isEditing) {
       await updateNote(id, title, content)
     } else {
@@ -36,8 +32,26 @@ export default function Editor() {
     navigate('/')
   }
 
+  async function handleSubmit(e) {
+    e.preventDefault()
+    const title   = titleRef.current.value.trim()
+    const content = contentRef.current.value.trim()
+    if (!title) {
+      setActiveModal('missing-title')
+      return
+    }
+
+    if (!content) {
+      setPendingNote({ title, content })
+      setActiveModal('empty-content')
+      return
+    }
+
+    await saveNote(title, content)
+  }
+
   function handleDeleteClick() {
-    setShowConfirm(true)
+    setActiveModal('delete')
   }
 
   async function handleConfirmDelete() {
@@ -45,15 +59,45 @@ export default function Editor() {
     navigate('/')
   }
 
+  async function handleConfirmSaveWithoutContent() {
+    if (!pendingNote) return
+    await saveNote(pendingNote.title, pendingNote.content)
+  }
+
   if (loading) return <p>Loading note...</p>
 
   return (
     <div className="editor">
-      {showConfirm && (
+      {activeModal === 'delete' && (
         <ConfirmModal
           message="Are you sure you want to delete this note?"
           onConfirm={handleConfirmDelete}
-          onCancel={() => setShowConfirm(false)}
+          onCancel={() => setActiveModal(null)}
+        />
+      )}
+
+      {activeModal === 'empty-content' && (
+        <ConfirmModal
+          message="This note has no content. Save it anyway?"
+          confirmLabel="Save Anyway"
+          cancelLabel="Go Back"
+          confirmClassName="btn-primary"
+          onConfirm={handleConfirmSaveWithoutContent}
+          onCancel={() => {
+            setActiveModal(null)
+            setPendingNote(null)
+          }}
+        />
+      )}
+
+      {activeModal === 'missing-title' && (
+        <ConfirmModal
+          message="Please enter a title before saving."
+          confirmLabel="OK"
+          confirmClassName="btn-primary"
+          showCancel={false}
+          onConfirm={() => setActiveModal(null)}
+          onCancel={() => setActiveModal(null)}
         />
       )}
 
