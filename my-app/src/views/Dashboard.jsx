@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getNotes, getQuote } from '../api'
+import Highlight from '../components/Highlight'
 import PretextPreview from '../components/PretextPreview'
 
 export default function Dashboard() {
@@ -55,8 +56,10 @@ export default function Dashboard() {
           {filteredNotes.map(note => (
             <li key={note.id} className="note-card">
               <Link to={`/notes/${note.id}`}>
-                <strong>{note.title}</strong>
-                <PretextPreview text={note.content} />
+                <strong>
+                  <Highlight text={note.title} query={search} />
+                </strong>
+                <PretextPreview text={note.content} query={search} />
               </Link>
             </li>
           ))}

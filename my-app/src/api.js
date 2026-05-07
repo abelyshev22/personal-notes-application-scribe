@@ -1,4 +1,4 @@
-// api.js — helper functions for talking to the NoteKeeper backend API
+// api.js — helper functions for talking to the Scribe backend API
 const BASE_URL = 'http://localhost:3001/api'
 
 // Fetch all notes

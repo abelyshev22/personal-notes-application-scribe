@@ -1,4 +1,4 @@
-// server.js — Express REST API for the NoteKeeper app.
+// server.js — Express REST API for the Scribe app.
 // Handles CRUD for notes and categories, plus a quote proxy endpoint.
 
 require('dotenv').config();
@@ -125,5 +125,5 @@ app.get('/api/quote', async (req, res) => {
 // ─── START ────────────────────────────────────────────────────────────────────
 
 app.listen(PORT, () => {
-  console.log(`NoteKeeper API running on http://localhost:${PORT}`);
+  console.log(`Scribe API running on http://localhost:${PORT}`);
 });

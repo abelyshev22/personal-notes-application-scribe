@@ -2,14 +2,16 @@
 import { useRef, useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { getNote, createNote, updateNote, deleteNote } from '../api'
+import ConfirmModal from '../components/ConfirmModal'
 
 export default function Editor() {
   const { id }       = useParams()
   const navigate     = useNavigate()
   const titleRef     = useRef(null)
   const contentRef   = useRef(null)
-  const [note, setNote]       = useState(null)
-  const [loading, setLoading] = useState(!!id)
+  const [note, setNote]               = useState(null)
+  const [loading, setLoading]         = useState(!!id)
+  const [showConfirm, setShowConfirm] = useState(false)
 
   const isEditing = !!id
 
@@ -34,8 +36,11 @@ export default function Editor() {
     navigate('/')
   }
 
-  async function handleDelete() {
-    if (!window.confirm('Delete this note?')) return
+  function handleDeleteClick() {
+    setShowConfirm(true)
+  }
+
+  async function handleConfirmDelete() {
     await deleteNote(id)
     navigate('/')
   }
@@ -44,6 +49,14 @@ export default function Editor() {
 
   return (
     <div className="editor">
+      {showConfirm && (
+        <ConfirmModal
+          message="Are you sure you want to delete this note?"
+          onConfirm={handleConfirmDelete}
+          onCancel={() => setShowConfirm(false)}
+        />
+      )}
+
       <h1>{isEditing ? 'Edit Note' : 'New Note'}</h1>
       <form onSubmit={handleSubmit}>
         <div className="form-group">
@@ -69,7 +82,7 @@ export default function Editor() {
             {isEditing ? 'Update Note' : 'Save Note'}
           </button>
           {isEditing && (
-            <button className="btn btn-danger" type="button" onClick={handleDelete}>
+            <button className="btn btn-danger" type="button" onClick={handleDeleteClick}>
               Delete Note
             </button>
           )}
